@@ -1,0 +1,227 @@
+// Fondo espacial con estrellas, cometas y planetas
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes comet {
+  0% {
+    transform: translateX(-100px) translateY(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(calc(100vw + 100px)) translateY(calc(100vh + 100px));
+    opacity: 0;
+  }
+}
+
+@keyframes planet-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.space-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+  overflow: hidden;
+  z-index: 0;
+
+  // Estrellas pequeñas
+  &::before {
+    content: '';
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 
+      // Generar múltiples estrellas con box-shadow
+      10vw 20vh 0 0 white,
+      20vw 10vh 0 0 white,
+      30vw 40vh 0 0 white,
+      40vw 15vh 0 0 white,
+      50vw 30vh 0 0 white,
+      60vw 25vh 0 0 white,
+      70vw 35vh 0 0 white,
+      80vw 20vh 0 0 white,
+      90vw 45vh 0 0 white,
+      15vw 50vh 0 0 white,
+      25vw 60vh 0 0 white,
+      35vw 55vh 0 0 white,
+      45vw 70vh 0 0 white,
+      55vw 65vh 0 0 white,
+      65vw 75vh 0 0 white,
+      75vw 80vh 0 0 white,
+      85vw 70vh 0 0 white,
+      95vw 85vh 0 0 white,
+      5vw 90vh 0 0 white,
+      12vw 5vh 0 0 white,
+      22vw 80vh 0 0 white,
+      32vw 12vh 0 0 white,
+      42vw 90vh 0 0 white,
+      52vw 8vh 0 0 white,
+      62vw 88vh 0 0 white,
+      72vw 18vh 0 0 white,
+      82vw 95vh 0 0 white,
+      92vw 22vh 0 0 white,
+      8vw 28vh 0 0 white,
+      18vw 38vh 0 0 white,
+      28vw 48vh 0 0 white,
+      38vw 58vh 0 0 white,
+      48vw 68vh 0 0 white,
+      58vw 78vh 0 0 white,
+      68vw 88vh 0 0 white,
+      78vw 15vh 0 0 white,
+      88vw 32vh 0 0 white,
+      98vw 42vh 0 0 white;
+    animation: twinkle 3s infinite;
+  }
+
+  // Más estrellas con diferentes tamaños
+  &::after {
+    content: '';
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 
+      5vw 15vh 0 0 white,
+      15vw 5vh 0 0 white,
+      25vw 35vh 0 0 white,
+      35vw 10vh 0 0 white,
+      45vw 25vh 0 0 white,
+      55vw 20vh 0 0 white,
+      65vw 30vh 0 0 white,
+      75vw 15vh 0 0 white,
+      85vw 40vh 0 0 white,
+      95vw 50vh 0 0 white,
+      10vw 45vh 0 0 white,
+      20vw 55vh 0 0 white,
+      30vw 50vh 0 0 white,
+      40vw 65vh 0 0 white,
+      50vw 60vh 0 0 white,
+      60vw 70vh 0 0 white,
+      70vw 75vh 0 0 white,
+      80vw 65vh 0 0 white,
+      90vw 80vh 0 0 white,
+      7vw 85vh 0 0 white,
+      17vw 7vh 0 0 white,
+      27vw 75vh 0 0 white,
+      37vw 7vh 0 0 white,
+      47vw 85vh 0 0 white,
+      57vw 5vh 0 0 white,
+      67vw 83vh 0 0 white,
+      77vw 13vh 0 0 white,
+      87vw 90vh 0 0 white,
+      97vw 17vh 0 0 white;
+    animation: twinkle 4s infinite 1s;
+  }
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 2s infinite;
+  
+  &.star-small {
+    width: 1px;
+    height: 1px;
+  }
+  
+  &.star-medium {
+    width: 2px;
+    height: 2px;
+  }
+  
+  &.star-large {
+    width: 3px;
+    height: 3px;
+  }
+}
+
+.comet {
+  position: absolute;
+  width: 2px;
+  height: 100px;
+  background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.8), transparent);
+  border-radius: 50%;
+  animation: comet 8s infinite;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+  
+  &.comet-1 {
+    top: 10%;
+    left: 0;
+    animation-delay: 0s;
+  }
+  
+  &.comet-2 {
+    top: 30%;
+    left: 0;
+    animation-delay: 3s;
+  }
+  
+  &.comet-3 {
+    top: 60%;
+    left: 0;
+    animation-delay: 6s;
+  }
+}
+
+.planet {
+  position: absolute;
+  border-radius: 50%;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+  
+  &.planet-1 {
+    width: 80px;
+    height: 80px;
+    top: 15%;
+    right: 10%;
+    background: radial-gradient(circle at 30% 30%, #8B4513, #654321);
+    animation: planet-rotate 20s linear infinite;
+  }
+  
+  &.planet-2 {
+    width: 60px;
+    height: 60px;
+    bottom: 20%;
+    left: 15%;
+    background: radial-gradient(circle at 30% 30%, #4B0082, #2E0854);
+    animation: planet-rotate 15s linear infinite reverse;
+  }
+  
+  &.planet-3 {
+    width: 50px;
+    height: 50px;
+    top: 50%;
+    right: 20%;
+    background: radial-gradient(circle at 30% 30%, #2F4F4F, #1C2F2F);
+    animation: planet-rotate 25s linear infinite;
+  }
+}
+
+// Fondo difuminado
+.space-background.blurred {
+  filter: blur(5px);
+  opacity: 0.5;
+}

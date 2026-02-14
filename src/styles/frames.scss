@@ -1,0 +1,477 @@
+.frame-container {
+  position: relative;
+  display: inline-block;
+  transition: transform 0.3s ease;
+  
+  &:hover {
+    transform: scale(1.05);
+  }
+  
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+}
+
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-10px) scale(1.05);
+  }
+}
+
+@keyframes rotate-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes neon-glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 10px #00ffff) drop-shadow(0 0 20px #ff00ff);
+    transform: scale(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 20px #00ffff) drop-shadow(0 0 40px #ff00ff);
+    transform: scale(1.1);
+  }
+}
+
+.frame-roses {
+  background: linear-gradient(135deg, #ff9ec8 0%, #ff6b9d 30%, #ff4d8a 60%, #ff2d7a 100%);
+  padding: 35px;
+  border-radius: 25px;
+  box-shadow: 
+    0 0 40px rgba(255, 77, 138, 0.6),
+    0 0 80px rgba(255, 45, 122, 0.4),
+    inset 0 0 30px rgba(255, 255, 255, 0.3);
+  position: relative;
+  overflow: visible;
+  border: 4px solid rgba(255, 255, 255, 0.4);
+  
+  &::before {
+    content: '🌹';
+    position: absolute;
+    top: -30px;
+    left: -30px;
+    font-size: 90px;
+    z-index: 0;
+    filter: drop-shadow(3px 3px 6px rgba(0, 0, 0, 0.4));
+    animation: float-gentle 3s ease-in-out infinite;
+  }
+  
+  &::after {
+    content: '🌹';
+    position: absolute;
+    bottom: -30px;
+    right: -30px;
+    font-size: 90px;
+    z-index: 0;
+    filter: drop-shadow(3px 3px 6px rgba(0, 0, 0, 0.4));
+    animation: float-gentle 3s ease-in-out infinite 1.5s;
+  }
+  
+  img {
+    border: 4px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 
+      0 0 20px rgba(255, 77, 138, 0.9),
+      0 0 40px rgba(255, 45, 122, 0.6),
+      inset 0 0 15px rgba(255, 255, 255, 0.2);
+    position: relative;
+    z-index: 1;
+  }
+  
+  // Emojis pequeños alrededor
+  .small-emojis-around {
+    position: absolute;
+    top: -15px;
+    left: -15px;
+    right: -15px;
+    bottom: -15px;
+    font-size: 20px;
+    line-height: 1;
+    z-index: 0;
+    pointer-events: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    align-items: center;
+    opacity: 0.8;
+    animation: rotate-slow 25s linear infinite;
+    
+    &::before {
+      content: '🌹';
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      font-size: 90px;
+      filter: drop-shadow(3px 3px 6px rgba(0, 0, 0, 0.4));
+      animation: float-gentle 3s ease-in-out infinite 0.75s;
+    }
+    
+    &::after {
+      content: '🌹';
+      position: absolute;
+      bottom: -20px;
+      left: -20px;
+      font-size: 90px;
+      filter: drop-shadow(3px 3px 6px rgba(0, 0, 0, 0.4));
+      animation: float-gentle 3s ease-in-out infinite 2.25s;
+    }
+  }
+}
+
+.frame-neon {
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+  padding: 30px;
+  border-radius: 20px;
+  border: 4px solid transparent;
+  background-clip: padding-box;
+  position: relative;
+  animation: neon-pulse 2s ease-in-out infinite alternate;
+  overflow: visible;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    right: -4px;
+    bottom: -4px;
+    background: linear-gradient(45deg, #00ffff, #ff00ff, #ffff00, #00ffff, #00ff00, #00ffff);
+    background-size: 300% 300%;
+    border-radius: 20px;
+    z-index: -1;
+    animation: neon-border-rotate 3s linear infinite, neon-border-pulse 2s ease-in-out infinite alternate;
+    filter: blur(2px);
+  }
+  
+  &::after {
+    content: '💡';
+    position: absolute;
+    top: -30px;
+    left: -30px;
+    font-size: 90px;
+    z-index: 0;
+    filter: drop-shadow(0 0 15px #00ffff) drop-shadow(0 0 30px #ff00ff);
+    animation: neon-glow 2s ease-in-out infinite;
+  }
+  
+  img {
+    border: 3px solid #00ffff;
+    box-shadow: 
+      0 0 15px #00ffff,
+      0 0 30px #ff00ff,
+      0 0 45px #ffff00,
+      inset 0 0 10px rgba(0, 255, 255, 0.3);
+    position: relative;
+    z-index: 1;
+  }
+  
+  // Emojis pequeños alrededor
+  .small-emojis-around {
+    position: absolute;
+    top: -15px;
+    left: -15px;
+    right: -15px;
+    bottom: -15px;
+    font-size: 20px;
+    line-height: 1;
+    z-index: 0;
+    pointer-events: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    align-items: center;
+    opacity: 0.9;
+    animation: rotate-slow 20s linear infinite;
+    filter: drop-shadow(0 0 8px #00ffff);
+    
+    &::before {
+      content: '💡';
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      font-size: 90px;
+      filter: drop-shadow(0 0 15px #ff00ff) drop-shadow(0 0 30px #ffff00);
+      animation: neon-glow 2s ease-in-out infinite 1s;
+    }
+    
+    &::after {
+      content: '💡';
+      position: absolute;
+      bottom: -20px;
+      left: -20px;
+      font-size: 90px;
+      filter: drop-shadow(0 0 15px #ffff00) drop-shadow(0 0 30px #00ffff);
+      animation: neon-glow 2s ease-in-out infinite 0.5s;
+    }
+  }
+  
+  // Agregar emoji en la cuarta esquina usando un span adicional
+  .neon-corner-4 {
+    position: absolute;
+    bottom: -30px;
+    right: -30px;
+    font-size: 90px;
+    z-index: 0;
+    filter: drop-shadow(0 0 15px #ff00ff) drop-shadow(0 0 30px #00ffff);
+    animation: neon-glow 2s ease-in-out infinite 1.5s;
+    pointer-events: none;
+  }
+}
+
+@keyframes neon-border-rotate {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes neon-border-pulse {
+  from {
+    opacity: 0.7;
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(1px);
+  }
+}
+
+@keyframes neon-pulse {
+  from {
+    box-shadow: 
+      0 0 20px #00ffff,
+      0 0 40px #ff00ff,
+      0 0 60px #ffff00,
+      inset 0 0 20px rgba(0, 255, 255, 0.1);
+  }
+  to {
+    box-shadow: 
+      0 0 30px #00ffff,
+      0 0 60px #ff00ff,
+      0 0 90px #ffff00,
+      inset 0 0 30px rgba(0, 255, 255, 0.2);
+  }
+}
+
+// Marco con espacio (estrellas y planetas)
+.frame-space {
+  background: radial-gradient(ellipse at center, #1a1a3e 0%, #0a0a1a 50%, #000000 100%);
+  padding: 35px;
+  border-radius: 25px;
+  border: 4px solid rgba(138, 43, 226, 0.6);
+  box-shadow: 
+    0 0 40px rgba(138, 43, 226, 0.8),
+    0 0 80px rgba(75, 0, 130, 0.6),
+    inset 0 0 40px rgba(255, 255, 255, 0.15);
+  position: relative;
+  overflow: visible;
+  
+  // Emojis grandes en las esquinas
+  &::before {
+    content: '🪐';
+    position: absolute;
+    top: -30px;
+    left: -30px;
+    font-size: 90px;
+    z-index: 0;
+    filter: drop-shadow(0 0 15px rgba(138, 43, 226, 0.8));
+    animation: float-gentle 4s ease-in-out infinite;
+  }
+  
+  &::after {
+    content: '⭐';
+    position: absolute;
+    bottom: -30px;
+    right: -30px;
+    font-size: 90px;
+    z-index: 0;
+    filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.8));
+    animation: float-gentle 4s ease-in-out infinite 2s;
+  }
+  
+  img {
+    border: 4px solid rgba(138, 43, 226, 0.9);
+    box-shadow: 
+      0 0 25px rgba(138, 43, 226, 0.9),
+      0 0 50px rgba(75, 0, 130, 0.7),
+      inset 0 0 25px rgba(255, 255, 255, 0.15);
+    position: relative;
+    z-index: 1;
+  }
+  
+  // Emojis pequeños alrededor
+  .small-emojis-around {
+    position: absolute;
+    top: -15px;
+    left: -15px;
+    right: -15px;
+    bottom: -15px;
+    font-size: 20px;
+    line-height: 1;
+    z-index: 0;
+    pointer-events: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    align-items: center;
+    opacity: 0.8;
+    animation: rotate-slow 30s linear infinite;
+    
+    // Emojis grandes en las otras esquinas
+    &::before {
+      content: '🪐';
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      font-size: 90px;
+      filter: drop-shadow(0 0 15px rgba(138, 43, 226, 0.8));
+      animation: float-gentle 4s ease-in-out infinite 1s;
+    }
+    
+    &::after {
+      content: '⭐';
+      position: absolute;
+      bottom: -20px;
+      left: -20px;
+      font-size: 90px;
+      filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.8));
+      animation: float-gentle 4s ease-in-out infinite 3s;
+    }
+  }
+}
+
+// Marco con temática One Piece
+.frame-onepiece {
+  background: linear-gradient(135deg, #8B4513 0%, #A0522D 30%, #CD853F 60%, #D2691E 100%);
+  padding: 35px;
+  border-radius: 25px;
+  border: 5px solid #654321;
+  box-shadow: 
+    0 0 35px rgba(139, 69, 19, 0.9),
+    0 0 70px rgba(101, 67, 33, 0.7),
+    inset 0 0 35px rgba(205, 133, 63, 0.4),
+    inset 0 0 60px rgba(139, 69, 19, 0.2);
+  position: relative;
+  overflow: visible;
+  
+  // Emojis grandes en las esquinas
+  &::before {
+    content: '🏴‍☠️';
+    position: absolute;
+    top: -30px;
+    left: -30px;
+    font-size: 90px;
+    z-index: 0;
+    filter: drop-shadow(4px 4px 8px rgba(0, 0, 0, 0.6));
+    animation: float-gentle 3s ease-in-out infinite;
+  }
+  
+  &::after {
+    content: '⚓';
+    position: absolute;
+    bottom: -30px;
+    right: -30px;
+    font-size: 90px;
+    z-index: 0;
+    filter: drop-shadow(4px 4px 8px rgba(0, 0, 0, 0.6));
+    animation: float-gentle 3s ease-in-out infinite 1.5s;
+  }
+  
+  img {
+    border: 4px solid #654321;
+    box-shadow: 
+      0 0 20px rgba(139, 69, 19, 1),
+      0 0 40px rgba(101, 67, 33, 0.8),
+      inset 0 0 15px rgba(205, 133, 63, 0.3);
+    position: relative;
+    z-index: 1;
+  }
+  
+  // Emojis pequeños alrededor
+  .small-emojis-around {
+    position: absolute;
+    top: -15px;
+    left: -15px;
+    right: -15px;
+    bottom: -15px;
+    font-size: 20px;
+    line-height: 1;
+    z-index: 0;
+    pointer-events: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    align-items: center;
+    opacity: 0.8;
+    animation: rotate-slow 25s linear infinite;
+    
+    // Emojis grandes en las otras esquinas
+    &::before {
+      content: '🏴‍☠️';
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      font-size: 90px;
+      filter: drop-shadow(4px 4px 8px rgba(0, 0, 0, 0.6));
+      animation: float-gentle 3s ease-in-out infinite 0.75s;
+    }
+    
+    &::after {
+      content: '⚓';
+      position: absolute;
+      bottom: -20px;
+      left: -20px;
+      font-size: 90px;
+      filter: drop-shadow(4px 4px 8px rgba(0, 0, 0, 0.6));
+      animation: float-gentle 3s ease-in-out infinite 2.25s;
+    }
+  }
+}
+
+// Grid layout para las imágenes
+.images-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, auto);
+  gap: 40px;
+  padding: 40px;
+  width: 100%;
+  max-width: 1400px;
+  align-items: center;
+  justify-items: center;
+  
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(4, auto);
+    gap: 30px;
+    padding: 20px;
+  }
+}
+
+.frame-container {
+  max-width: 500px;
+  width: 100%;
+  
+  img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    max-height: 400px;
+  }
+}
